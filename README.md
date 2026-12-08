@@ -5,7 +5,7 @@ A single Rust binary for managing ZooKeeper and ClickHouse Keeper nodes. Works a
 ## Install
 
 ```bash
-cargo install --path .
+cargo install ochki
 ```
 
 Requires Rust 1.76+ (stable).
@@ -97,10 +97,10 @@ ochki --json exists /nope
 
 ## ClickHouse Keeper Compatibility
 
-Works with ClickHouse Keeper 24.8+ via the same port 2181. A local patch of `zookeeper-client` crate fixes two incompatibilities:
+Works with ClickHouse Keeper 24.8+ via the same port 2181. `ochki` uses the upstream [`zookeeper-client`](https://github.com/kezhuw/zookeeper-client-rust) crate:
 
-1. 16-byte password in handshake (CK Keeper expects exactly 16 bytes)
-2. `OpCode::Create` instead of `OpCode::Create2` (CK Keeper doesn't support Create2)
+1. Its handshake is compatible with CK Keeper since version 0.11.2 ([kezhuw/zookeeper-client-rust#87](https://github.com/kezhuw/zookeeper-client-rust/pull/87)).
+2. `ochki` connects with an assumed server version of 3.4 (`Connector::with_server_version`), so `create` uses the plain `create` opcode (CK Keeper doesn't support `create2`).
 
 > **Note:** CK Keeper does not support 4LW commands (`health` won't work).
 
@@ -166,7 +166,7 @@ tests/
 
 | Dependency | Purpose |
 |------------|---------|
-| `zookeeper-client` 0.11 (patched) | ZK wire protocol |
+| `zookeeper-client` 0.11 | ZK wire protocol |
 | `clap` 4 (derive) | CLI parsing |
 | `rustyline` 18 | REPL with history |
 | `tokio` 1 | Async runtime |

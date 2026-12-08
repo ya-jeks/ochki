@@ -1,14 +1,18 @@
 [package]
 name = "ochki"
-version = "0.1.0"
+version = "0.1.2"
 edition = "2021"
 rust-version = "1.76"
 description = "Unified ZooKeeper / ClickHouse Keeper CLI"
 license = "MIT"
-repository = "https://github.com/undefopp/ochki"
+repository = "https://github.com/ya-jeks/ochki"
+homepage = "https://github.com/ya-jeks/ochki"
+documentation = "https://docs.rs/ochki"
+keywords = ["zookeeper", "clickhouse", "keeper", "cli"]
+categories = ["command-line-utilities"]
 
 [dependencies]
-zookeeper-client-ck = { version = "0.11.0", path = "crates/zookeeper-client-ck", features = ["tokio"] }
+zookeeper-client = { version = "0.11.3", features = ["tokio"] }
 clap = { version = "4", features = ["derive"] }
 clap_complete = "4"
 rustyline = "18"

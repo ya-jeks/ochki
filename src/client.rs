@@ -10,7 +10,13 @@ pub struct ZkClientImpl {
 #[allow(dead_code)]
 impl ZkClientImpl {
     pub async fn connect(addr: &str) -> Result<Self> {
-        let inner = zookeeper_client::Client::connect(addr).await?;
+        // ClickHouse Keeper does not implement `create2`, so `create` has to use the plain `create`
+        // opcode. An assumed server version below 3.5 makes the client do exactly that. This is the
+        // upstream mechanism for servers without `create2`, see `Connector::with_server_version`.
+        let inner = zookeeper_client::Client::connector()
+            .with_server_version(3, 4, 0)
+            .connect(addr)
+            .await?;
         Ok(Self { inner })
     }
 
