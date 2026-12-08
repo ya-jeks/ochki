@@ -50,19 +50,19 @@ jobs:
         include:
           - target: x86_64-unknown-linux-gnu
             os: ubuntu-latest
-            artifact: ochk-linux-amd64
+            artifact: ochki-linux-amd64
           - target: aarch64-unknown-linux-gnu
             os: ubuntu-latest
-            artifact: ochk-linux-arm64
+            artifact: ochki-linux-arm64
           - target: x86_64-apple-darwin
             os: macos-latest
-            artifact: ochk-macos-amd64
+            artifact: ochki-macos-amd64
           - target: aarch64-apple-darwin
             os: macos-latest
-            artifact: ochk-macos-arm64
+            artifact: ochki-macos-arm64
           - target: x86_64-pc-windows-msvc
             os: windows-latest
-            artifact: ochk-windows-amd64.exe
+            artifact: ochki-windows-amd64.exe
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -86,13 +86,13 @@ jobs:
 
       - name: Strip binary
         if: runner.os != 'Windows'
-        run: strip target/${{ matrix.target }}/release/ochk${{ runner.os == 'Windows' && '.exe' || '' }}
+        run: strip target/${{ matrix.target }}/release/ochki${{ runner.os == 'Windows' && '.exe' || '' }}
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.artifact }}
-          path: target/${{ matrix.target }}/release/ochk${{ runner.os == 'Windows' && '.exe' || '' }}
+          path: target/${{ matrix.target }}/release/ochki${{ runner.os == 'Windows' && '.exe' || '' }}
 
   release:
     name: Release
