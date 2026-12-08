@@ -29,7 +29,12 @@ pub fn format_human(r: &TreeResult) -> String {
         let prefix = if entry.depth == 0 {
             String::new()
         } else {
-            style::dim(&format!("{}{}", "\u{2502} ".repeat(entry.depth - 1), "\u{251c}\u{2500}")).to_string()
+            style::dim(&format!(
+                "{}{}",
+                "\u{2502} ".repeat(entry.depth - 1),
+                "\u{251c}\u{2500}"
+            ))
+            .to_string()
         };
         lines.push(format!("{}{}", prefix, name));
     }

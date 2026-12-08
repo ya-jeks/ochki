@@ -19,5 +19,10 @@ pub async fn run(
 }
 
 pub fn format_human(r: &SetResult) -> String {
-    format!("{} {} ({})", style::success("Updated"), style::path(&r.path), style::kv("version", &r.version.to_string()))
+    format!(
+        "{} {} ({})",
+        style::success("Updated"),
+        style::path(&r.path),
+        style::kv("version", &r.version.to_string())
+    )
 }

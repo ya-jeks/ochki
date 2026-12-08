@@ -42,7 +42,12 @@ pub async fn run(
 
 pub fn format_human(out: &LsOutput) -> String {
     match out {
-        LsOutput::Simple(r) => r.children.iter().map(|c| style::path(c).to_string()).collect::<Vec<_>>().join("\n"),
+        LsOutput::Simple(r) => r
+            .children
+            .iter()
+            .map(|c| style::path(c).to_string())
+            .collect::<Vec<_>>()
+            .join("\n"),
         LsOutput::Detailed(r) => {
             let mut lines = Vec::new();
             for c in &r.children {

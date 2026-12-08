@@ -25,5 +25,6 @@ pub fn format_human(s: &StatJson) -> String {
         style::kv("DataLength", &s.data_length.to_string()),
         style::kv("NumChildren", &s.num_children.to_string()),
         style::kv("pZxid", &s.pzxid.to_string()),
-    ].join("\n")
+    ]
+    .join("\n")
 }

@@ -28,6 +28,10 @@ pub async fn run_persistent(client: &ZkClientImpl, path: &str) -> Result<()> {
         let event = watcher.changed().await;
         let event_type = format!("{:?}", event.event_type);
         let event_path = event.path.clone();
-        println!("{} {}", style::warn("WatchEvent:"), style::path(&format!("{} {:?}", event_path, event_type)));
+        println!(
+            "{} {}",
+            style::warn("WatchEvent:"),
+            style::path(&format!("{} {:?}", event_path, event_type))
+        );
     }
 }

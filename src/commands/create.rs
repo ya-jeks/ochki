@@ -40,5 +40,10 @@ pub async fn run(
 }
 
 pub fn format_human(r: &CreateResult) -> String {
-    format!("{} {} {}", style::success("Created"), style::path(&r.path), style::dim(&format!("({})", r.mode)))
+    format!(
+        "{} {} {}",
+        style::success("Created"),
+        style::path(&r.path),
+        style::dim(&format!("({})", r.mode))
+    )
 }

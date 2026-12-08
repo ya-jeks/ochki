@@ -14,5 +14,9 @@ pub async fn run(client: &ZkClientImpl, scheme: &str, credential: &str) -> Resul
 }
 
 pub fn format_human(r: &AddAuthResult) -> String {
-    format!("{} Authenticated via {}", style::success("\u{2713}"), style::path(&r.scheme))
+    format!(
+        "{} Authenticated via {}",
+        style::success("\u{2713}"),
+        style::path(&r.scheme)
+    )
 }

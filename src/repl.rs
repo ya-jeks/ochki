@@ -109,7 +109,11 @@ pub async fn dispatch(
                         println!("{}", detail);
                     }
                     if !out.exists {
-                        eprintln!("{} {}", style::error("\u{2717}"), style::error("Node does not exist"));
+                        eprintln!(
+                            "{} {}",
+                            style::error("\u{2717}"),
+                            style::error("Node does not exist")
+                        );
                     }
                 }
             }
@@ -451,7 +455,12 @@ pub async fn run_repl(client: ZkClientImpl) -> Result<()> {
             let mut c = cwd.lock().unwrap();
             *c = state.cwd.clone();
         }
-        let prompt = format!("{}:{}{} ", "ochki".green(), abbrev_path(&state.cwd).cyan(), ">".bright_black());
+        let prompt = format!(
+            "{}:{}{} ",
+            "ochki".green(),
+            abbrev_path(&state.cwd).cyan(),
+            ">".bright_black()
+        );
         let readline = rl.readline(&prompt);
         if ctrlc.load(std::sync::atomic::Ordering::Relaxed) {
             println!();
@@ -483,7 +492,7 @@ pub async fn run_repl(client: ZkClientImpl) -> Result<()> {
                                 .await
                             {
                                 Ok(()) => {}
-            Err(e) => eprintln!("Error: {}", style::error(&format_error(&e))),
+                                Err(e) => eprintln!("Error: {}", style::error(&format_error(&e))),
                             }
                         }
                     }
@@ -513,7 +522,11 @@ async fn handle_builtin(input: &str, state: &mut ReplState) -> bool {
             let resolved = resolve_path(&state.cwd, target);
             match state.client.exists(&resolved).await {
                 Ok(true) => state.cwd = resolved,
-                Ok(false) => eprintln!("{} {}", style::error("\u{2717}"), style::path(&format!("Node not found: {}", resolved))),
+                Ok(false) => eprintln!(
+                    "{} {}",
+                    style::error("\u{2717}"),
+                    style::path(&format!("Node not found: {}", resolved))
+                ),
                 Err(e) => eprintln!("Error: {}", format_error(&e)),
             }
             true

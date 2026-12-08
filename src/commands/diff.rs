@@ -35,13 +35,28 @@ pub async fn run(client1: &ZkClientImpl, client2: &ZkClientImpl, path: &str) -> 
 pub fn format_human(r: &DiffResult) -> String {
     let mut lines = Vec::new();
     for k in &r.removed {
-        lines.push(format!("{} {} {}", style::error("-"), style::path(k), style::dim("(only in host1)")));
+        lines.push(format!(
+            "{} {} {}",
+            style::error("-"),
+            style::path(k),
+            style::dim("(only in host1)")
+        ));
     }
     for k in &r.added {
-        lines.push(format!("{} {} {}", style::success("+"), style::path(k), style::dim("(only in host2)")));
+        lines.push(format!(
+            "{} {} {}",
+            style::success("+"),
+            style::path(k),
+            style::dim("(only in host2)")
+        ));
     }
     for k in &r.modified {
-        lines.push(format!("{} {} {}", style::warn("~"), style::path(k), style::dim("(data differs)")));
+        lines.push(format!(
+            "{} {} {}",
+            style::warn("~"),
+            style::path(k),
+            style::dim("(data differs)")
+        ));
     }
     if lines.is_empty() {
         style::success("No differences found").to_string()

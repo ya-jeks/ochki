@@ -15,7 +15,12 @@ pub async fn run(client: &ZkClientImpl, path: &str, recursive: bool) -> Result<D
 
 pub fn format_human(r: &DeleteResult) -> String {
     if r.recursive {
-        format!("{} {} {}", style::success("Deleted"), style::path(&r.path), style::dim("(recursive)"))
+        format!(
+            "{} {} {}",
+            style::success("Deleted"),
+            style::path(&r.path),
+            style::dim("(recursive)")
+        )
     } else {
         format!("{} {}", style::success("Deleted"), style::path(&r.path))
     }

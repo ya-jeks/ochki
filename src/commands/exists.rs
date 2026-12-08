@@ -32,7 +32,10 @@ pub fn format_human(r: &ExistsResult) -> Option<String> {
             "{} {} {}",
             style::success("\u{2713}"),
             style::path(&r.path),
-            style::dim(&format!("(version={}, dataLength={}, numChildren={})", s.version, s.data_length, s.num_children)),
+            style::dim(&format!(
+                "(version={}, dataLength={}, numChildren={})",
+                s.version, s.data_length, s.num_children
+            )),
         )
     })
 }

@@ -22,7 +22,11 @@ pub async fn run(
 }
 
 pub fn format_human(r: &FindResult) -> String {
-    r.matches.iter().map(|m| style::path(m).to_string()).collect::<Vec<_>>().join("\n")
+    r.matches
+        .iter()
+        .map(|m| style::path(m).to_string())
+        .collect::<Vec<_>>()
+        .join("\n")
 }
 
 fn find_recursive<'a>(
