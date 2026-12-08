@@ -54,6 +54,7 @@ jobs:
           - target: aarch64-unknown-linux-gnu
             os: ubuntu-latest
             artifact: ochki-linux-arm64
+            strip: aarch64-linux-gnu-strip
           - target: x86_64-apple-darwin
             os: macos-latest
             artifact: ochki-macos-amd64
@@ -86,7 +87,7 @@ jobs:
 
       - name: Strip binary
         if: runner.os != 'Windows'
-        run: strip target/${{ matrix.target }}/release/ochki${{ runner.os == 'Windows' && '.exe' || '' }}
+        run: ${{ matrix.strip || 'strip' }} target/${{ matrix.target }}/release/ochki${{ runner.os == 'Windows' && '.exe' || '' }}
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
