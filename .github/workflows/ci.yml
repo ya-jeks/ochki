@@ -46,24 +46,27 @@ jobs:
     name: Build ${{ matrix.target }}
     needs: [fmt, check, test]
     strategy:
+      # A target that fails or is cancelled by GitHub must not cancel the others.
+      fail-fast: false
       matrix:
         include:
           - target: x86_64-unknown-linux-gnu
             os: ubuntu-latest
-            artifact: ochki-linux-amd64
+            asset: ochki-linux-amd64
           - target: aarch64-unknown-linux-gnu
             os: ubuntu-latest
-            artifact: ochki-linux-arm64
+            asset: ochki-linux-arm64
             strip: aarch64-linux-gnu-strip
+          # Intel runners are a separate pool from the congested macOS arm64 one.
           - target: x86_64-apple-darwin
-            os: macos-latest
-            artifact: ochki-macos-amd64
+            os: macos-15-intel
+            asset: ochki-macos-amd64
           - target: aarch64-apple-darwin
             os: macos-latest
-            artifact: ochki-macos-arm64
+            asset: ochki-macos-arm64
           - target: x86_64-pc-windows-msvc
             os: windows-latest
-            artifact: ochki-windows-amd64.exe
+            asset: ochki-windows-amd64.exe
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -89,25 +92,40 @@ jobs:
         if: runner.os != 'Windows'
         run: ${{ matrix.strip || 'strip' }} target/${{ matrix.target }}/release/ochki${{ runner.os == 'Windows' && '.exe' || '' }}
 
+      # Release assets need distinct names: the bare binary name is the same for every
+      # non-Windows target.
+      - name: Rename binary
+        shell: bash
+        run: cp "target/${{ matrix.target }}/release/ochki${{ runner.os == 'Windows' && '.exe' || '' }}" "${{ matrix.asset }}"
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.artifact }}
-          path: target/${{ matrix.target }}/release/ochki${{ runner.os == 'Windows' && '.exe' || '' }}
+          name: ${{ matrix.asset }}
+          path: ${{ matrix.asset }}
+          if-no-files-found: error
 
   release:
     name: Release
     needs: build
-    if: startsWith(github.ref, 'refs/tags/v')
+    # Runs even if some targets were cancelled by GitHub for lack of runners. The release is
+    # published with what was built and completed when the cancelled jobs are re-run. A real
+    # build failure still blocks it.
+    if: >-
+      always() && startsWith(github.ref, 'refs/tags/v') &&
+      (needs.build.result == 'success' || needs.build.result == 'cancelled')
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/download-artifact@v4
         with:
+          pattern: ochki-*
           path: artifacts
+          merge-multiple: true
+          if-no-files-found: error
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:
-          files: artifacts/**/*
+          files: artifacts/*
           generate_release_notes: true
